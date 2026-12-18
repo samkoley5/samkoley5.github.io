@@ -2,7 +2,21 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Koley Research Map</title>
+<title>Soumyajit Koley, Research Profile</title>
+<meta name="description" content="Civil and environmental engineer with 13 peer-reviewed papers and 3,015 peer reviews. Interactive research map, skills, honors and publications.">
+<link rel="canonical" href="https://samkoley5.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Soumyajit Koley">
+<meta property="og:title" content="Soumyajit Koley, Research Profile">
+<meta property="og:description" content="Civil and environmental engineer with 13 peer-reviewed papers and 3,015 peer reviews. Interactive research map, skills, honors and publications.">
+<meta property="og:url" content="https://samkoley5.github.io/">
+<meta property="og:image" content="https://samkoley5.github.io/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soumyajit Koley, Research Profile">
+<meta name="twitter:description" content="Civil and environmental engineer with 13 peer-reviewed papers and 3,015 peer reviews. Interactive research map, skills, honors and publications.">
+<meta name="twitter:image" content="https://samkoley5.github.io/preview.jpg">
 <meta name="claude:search" content="An interactive research portfolio for one civil and environmental engineer. It combines a Litmaps-style network of publications, themes, journals, awards and skills with bar charts and histograms of papers per year, reviewing volume by journal, honors by year and a career timeline. Click bars and nodes to filter and read full article titles with DOI links. Citation counts link to each paper's Scopus page.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -671,13 +685,13 @@ function drawCareer(){
   HON.forEach(function(h,i){items.push({id:"h"+i,cat:h[1]==="admit"?"scholar":h[1],row:h[1],t0:h[0]+0.5,title:h[2],meta:h[3]+", "+h[0],nid:HNID[h[2]]||null,hon:true,year:h[0]})});
   CRITEMS=items;
   var rowNames=[];rows.forEach(function(r){rowNames.push(r[1])});
-  var rowH=26,W=920,m={l:300,r:20,t:8,b:26},pad=22;
+  var rowH=26,rowA=38,W=920,m={l:300,r:20,t:8,b:26},pad=22;
   var y=m.t,rowY={},rowHt={};
   var secY2=y;y+=pad;
   var bandTop=y+12,bandH=7*rowH;var axisY=bandTop+bandH+26,bandEnd=bandTop+bandH+8,bandBegin=axisY+12;y=bandBegin+6;
   var secY1=y;y+=pad+2;
-  rows.forEach(function(r){rowY[r[1]]=y;rowHt[r[1]]=rowH;y+=rowH});
-  markRows.forEach(function(n){rowY[n]=y;rowHt[n]=rowH;y+=rowH});
+  rows.forEach(function(r){rowY[r[1]]=y;rowHt[r[1]]=rowA;y+=rowA});
+  markRows.forEach(function(n){rowY[n]=y;rowHt[n]=rowA;y+=rowA});
   var order={recog:0,scholar:1,admit:1},byYear={};
   items.filter(function(q){return q.hon}).sort(function(a,b){return order[a.cat]-order[b.cat]}).forEach(function(q){byYear[q.year]=(byYear[q.year]||0);q.k=byYear[q.year]++});
   var H=y+m.b;
@@ -691,17 +705,35 @@ function drawCareer(){
   (function(){var unit=bandH/7;d3.range(0,8).forEach(function(t){var yy=bandTop+bandH-t*unit;s.append("line").attr("class","gridl").attr("x1",x(2004)).attr("x2",x(2027.6)).attr("y1",yy).attr("y2",yy);ax.append("text").attr("x",m.l-8).attr("y",yy+4).attr("text-anchor","end").text(t)});
     
     })();
-  Object.keys(rowY).forEach(function(n){var lab=HK[n]?HK[n][0]:(n.length>46?n.slice(0,45)+"\u2026":n);s.append("text").attr("class","blabel").attr("x",m.l-8).attr("y",rowY[n]+Math.min(rowHt[n],rowH)/2+4).attr("text-anchor","end").text(lab)});
+  var IITK="Indian Institute of Technology (IIT) Kanpur, India";
+  var LAB2={
+   "Paragon Construction, Executive Engineer (Project Management)":["Executive Engineer (Project Management)","Paragon Construction, India"],
+   "Paragon Construction, Assistant Engineer (Supply Logistics)":["Assistant Engineer (Supply Logistics)","Paragon Construction, India"],
+   "Water & Sanitation Support Organisation, Consultant (Quality Control)":["Consultant (Quality Control)","Water & Sanitation Support Organisation, India"],
+   "Simplex Infrastructures, Vocational Trainee":["Vocational Trainee","Simplex Infrastructures Limited, India"],
+   "IIT Kanpur, Teaching Associate":["Teaching Associate",IITK],
+   "IIT Kanpur, Project Associate (R&D)":["Project Associate (R&D)",IITK],
+   "MS thesis, arsenic remediation cost\u2013benefit analysis":["MS thesis",IITK],
+   "Editorial board: Land and Architecture":["Editorial board member","Land and Architecture, Argentina"],
+   "Editorial board: Environmental Ethics & Law":["Editorial board member","Environmental Ethics & Law, Malaysia"],
+   "Editorial board: Climate Policy and Green Economy":["Editorial board member","Climate Policy and Green Economy, UK"],
+   "Editorial board: Engineering Design and Construction Management":["Editorial board member","Engineering Design and Construction Management, UK"]};
+  Object.keys(rowY).forEach(function(n){var cy=rowY[n]+rowA/2;
+    if(HK[n]){s.append("text").attr("class","blabel").attr("x",m.l-8).attr("y",rowY[n]+rowH/2+4).attr("text-anchor","end").text(HK[n][0]);return}
+    var L=LAB2[n];
+    if(!L){s.append("text").attr("class","blabel").attr("x",m.l-8).attr("y",cy+4).attr("text-anchor","end").text(n==="Degrees and diplomas"?"Degrees & Diplomas":n);return}
+    s.append("text").attr("class","blabel").attr("x",m.l-8).attr("y",cy-2).attr("text-anchor","end").text(L[0]);
+    s.append("text").attr("class","blabel").attr("x",m.l-8).attr("y",cy+11).attr("text-anchor","end").style("font-size","10px").style("fill","var(--muted)").text(L[1])});
   var lane={};
   items.forEach(function(it){
     var BARC=["#f97316","#ef4444","#ec4899","#b45309","#2563eb","#38bdf8","#7c3aed","#059669","#84cc16","#22c55e","#d946ef"];var col=it.bar?BARC[+it.id.slice(1)]:CRCAT[it.cat][1],g=s.append("g").attr("class","cr").attr("data-cat",it.cat).attr("data-id",it.id).style("cursor","pointer");
     if(it.bar){
-      g.append("rect").attr("x",x(it.t0)).attr("y",rowY[it.row]+5).attr("width",Math.max(5,x(it.t1)-x(it.t0))).attr("height",rowH-10).attr("rx",3).style("fill",col);
+      g.append("rect").attr("x",x(it.t0)).attr("y",rowY[it.row]+7).attr("width",Math.max(5,x(it.t1)-x(it.t0))).attr("height",rowA-14).attr("rx",3).style("fill",col);
     }else if(it.hon){
       var unit=bandH/7,bx=x(it.year)+3,bw=Math.max(3,x(it.year+1)-x(it.year)-6);
       g.append("rect").attr("x",bx).attr("y",bandTop+bandH-(it.k+1)*unit+5).attr("width",bw).attr("height",unit-10).attr("rx",3).style("fill",col);
     }else{
-      var tg=g.append("g").attr("transform","translate("+x(it.t0)+","+(rowY[it.row]+rowH/2)+")");
+      var tg=g.append("g").attr("transform","translate("+x(it.t0)+","+(rowY[it.row]+rowA/2)+")");
       if(it.row==="Degrees and diplomas"){
         tg.append("path").attr("d","M-9,-5 H-6 M9,-5 H6").style("stroke",col).style("stroke-width",1.8).style("fill","none");
         tg.append("path").attr("d","M-9,-5 Q-9,1 -6,1 M9,-5 Q9,1 6,1").style("stroke",col).style("stroke-width",1.8).style("fill","none");
