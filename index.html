@@ -262,7 +262,7 @@ svg text{font-family:var(--body)}
 
 <section id="reviewing"><div class="wrap">
   <h2>Peer-Reviewer</h2>
-  <p class="sub">3,045 completed review assignments across 125 journals, each named with its count. Bars are coloured by publisher: Elsevier, Springer Nature and other publishers. Each journal's impact factor, published as of December 2026, is plotted beside its bar.</p>
+  <p class="sub">3,045 completed review assignments across 125 journals, each named with its count. Bar colours denote the publisher. Each journal's impact factor, published as of December 2026, is plotted beside its bar.</p>
   <div class="grid3 rv" style="margin-bottom:16px">
     <div class="card">
       <div class="bar-row"><h3 style="margin:0">Reviews per Journal</h3><span class="spacer"></span>
@@ -488,7 +488,7 @@ function hbars(sel,data,o){
   var s=mk(sel,W,H);
   var max=o.max||d3.max(data,function(d){return d.value});
   var x=d3.scaleLinear().domain([0,max]).range([m.l,W-m.r]);
-  if(o.axis){var ax=s.append("g").attr("class","ax");x.ticks(o.tickN||5).forEach(function(t){s.append("line").attr("class","gridl").attr("x1",x(t)).attr("x2",x(t)).attr("y1",m.t).attr("y2",split?m.t+nb*rowH:H-m.b);ax.append("text").attr("x",x(t)).attr("y",split?m.t+nb*rowH+14:H-6).attr("text-anchor","middle").text(t===0?"":t)})}
+  if(o.axis){var ax=s.append("g").attr("class","ax");x.ticks(o.tickN||5).forEach(function(t){if(t>0)s.append("line").attr("class","gridl").attr("x1",x(t)).attr("x2",x(t)).attr("y1",m.t).attr("y2",split?m.t+nb*rowH:H-m.b);ax.append("text").attr("x",x(t)).attr("y",split?m.t+nb*rowH+14:H-6).attr("text-anchor","middle").text(t===0?"":t)})}
   data.forEach(function(d,i){
     var y=yOf(i),g=s.append("g").attr("class",o.onClick?"bar":null);
     if(i>=nb){
@@ -588,6 +588,7 @@ function drawRev(){
   var shown=0;
   hbars("#c-rev",data,{w:640,labelW:262,rightW:250,rowH:25,maxChars:90,labelFS:"8.5px",axis:true,max:700,top:40,tickN:3,barRows:30,after:function(s,c){
     var PK="#dc3c78",x0=c.W-188,x1=c.W-18,xs=d3.scaleLinear().domain([0,20]).range([x0,x1]),pts=[];
+    (function(){var nR=Math.min(rows.length,30);for(var k=0;k<nR;k++){var yy=c.yOf(k)+c.rowH/2;s.insert("line",":first-child").attr("class","gridl").attr("x1",(c.W-250+x0)/2).attr("x2",x1+6).attr("y1",yy).attr("y2",yy)}})();
     (function(){var cx=(x0+x1)/2-24,fw=96,fh=21;
       s.append("rect").attr("x",cx-fw/2).attr("y",c.axisY-fh/2-4).attr("width",fw).attr("height",fh).attr("rx",6).style("fill","color-mix(in srgb,#ec4899 22%,var(--panel))").style("stroke","#ec4899").style("stroke-opacity",0.6).style("stroke-width",1);
       s.append("text").attr("class","blabel").attr("x",cx).attr("y",c.axisY).attr("text-anchor","middle").style("font-weight",700).text("Impact Factor")})();
